@@ -1,5 +1,7 @@
 
 
+
+
 <!DOCTYPE html>
 
 <html lang="my">
@@ -14,37 +16,127 @@
 
 <title>Bagan Travel Companion</title>
 
+<!-- APP ICON -->
+
+<link rel="apple-touch-icon" href="icon.png">
+
+<link rel="icon" type="image/png" href="icon.png">
+
+<!-- MAP -->
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 
-:root{--brown:#713f26;--gold:#d9a441;--cream:#fffaf0;--ink:#34251c}
+:root{
+
+ --brown:#713f26;
+
+ --gold:#d9a441;
+
+ --cream:#fffaf0;
+
+ --ink:#34251c;
+
+}
 
 *{box-sizing:border-box}
 
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+body{
 
-header{background:linear-gradient(135deg,#713f26,#b87538);color:white;padding:25px 18px}
+ margin:0;
 
-header h1{margin:0 0 7px;font-size:26px}
+ background:var(--cream);
 
-header p{margin:0;opacity:.9}
+ color:var(--ink);
 
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ font-family:Arial,sans-serif;
 
-button,select,input{font:inherit}
+}
 
-button{border:0;border-radius:10px;padding:10px 13px;background:var(--brown);color:white;cursor:pointer}
+header{
+
+ background:linear-gradient(135deg,#713f26,#b87538);
+
+ color:white;
+
+ padding:23px 16px;
+
+}
+
+.top{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ gap:10px;
+
+}
+
+header h1{font-size:24px;margin:0 0 7px}
+
+header p{margin:0;font-size:13px}
+
+button,input,select{font:inherit}
+
+button{
+
+ border:0;
+
+ border-radius:10px;
+
+ padding:10px 13px;
+
+ background:var(--brown);
+
+ color:white;
+
+ cursor:pointer;
+
+}
+
+button:active{opacity:.7}
 
 .lang{background:white;color:var(--brown)}
 
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:white;position:sticky;top:0;z-index:500}
+nav{
 
-nav button{white-space:nowrap;background:#eee2d4;color:var(--brown)}
+ display:flex;
+
+ gap:7px;
+
+ overflow-x:auto;
+
+ padding:11px;
+
+ background:white;
+
+ position:sticky;
+
+ top:0;
+
+ z-index:500;
+
+}
+
+nav button{
+
+ white-space:nowrap;
+
+ background:#eee2d4;
+
+ color:var(--brown);
+
+ font-size:13px;
+
+}
 
 nav button.active{background:var(--brown);color:white}
 
-main{padding:15px;max-width:900px;margin:auto}
+main{padding:14px;max-width:900px;margin:auto}
 
 section{display:none}
 
@@ -52,45 +144,139 @@ section.active{display:block}
 
 h2{color:var(--brown);font-size:21px}
 
-h3{margin:7px 0;color:var(--brown)}
+h3{color:var(--brown);margin:7px 0}
 
-.sub{color:#76675d;font-size:13px}
+.card{
 
-input,select{padding:12px;border:1px solid #d9c8b6;border-radius:10px;width:100%;background:white;margin:5px 0}
+ background:white;
 
-.card{background:white;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0000000d}
+ border-radius:14px;
 
-.card p{line-height:1.5}
+ padding:14px;
 
-.cardhead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+ margin:11px 0;
 
-.tag{font-size:11px;background:#f5ead9;color:#744629;padding:5px 8px;border-radius:20px}
+ box-shadow:0 2px 8px #0000000d;
+
+}
+
+.card p{line-height:1.55}
+
+.cardhead{
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ gap:8px;
+
+}
+
+.tag{
+
+ background:#f5ead9;
+
+ color:#744629;
+
+ padding:5px 8px;
+
+ border-radius:20px;
+
+ font-size:11px;
+
+}
 
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 
-.actions button{font-size:13px}
+.actions button{font-size:12px}
 
 .light{background:#eee2d4;color:var(--brown)}
 
-.done{color:#247a45;font-weight:bold}
+input,select{
 
-#map{height:360px;border-radius:14px;margin-top:12px}
+ width:100%;
 
-.progress{height:10px;background:#eadfce;border-radius:20px;overflow:hidden}
+ padding:12px;
 
-.progress div{height:100%;background:#438b55;width:0}
+ border:1px solid #d9c8b6;
 
-.item{padding:10px 0;border-bottom:1px solid #eee}
+ border-radius:10px;
 
-.item label{display:flex;gap:9px;align-items:center}
+ background:white;
 
-.item input{width:auto;margin:0}
+ margin:5px 0;
+
+}
+
+.sub{color:#76675d;font-size:13px}
 
 .small{font-size:12px;color:#76675d}
 
-footer{text-align:center;padding:25px;color:#87796e;font-size:12px}
+#map{
 
-a{color:#8a4d25}
+ height:360px;
+
+ border-radius:14px;
+
+ margin-top:12px;
+
+}
+
+.progress{
+
+ height:10px;
+
+ background:#eadfce;
+
+ border-radius:20px;
+
+ overflow:hidden;
+
+}
+
+.progress div{
+
+ height:100%;
+
+ background:#438b55;
+
+ width:0;
+
+}
+
+.item{
+
+ padding:10px 0;
+
+ border-bottom:1px solid #eee;
+
+}
+
+.item label{
+
+ display:flex;
+
+ gap:9px;
+
+ align-items:center;
+
+}
+
+.item input{width:auto;margin:0}
+
+footer{
+
+ text-align:center;
+
+ padding:25px;
+
+ color:#87796e;
+
+ font-size:12px;
+
+}
 
 </style>
 
@@ -126,7 +312,7 @@ a{color:#8a4d25}
 
  <button onclick="showTab('plan',this)">My Plan</button>
 
- <button onclick="showTab('places',this)">စားသောက် / Hotel</button>
+ <button onclick="showTab('places',this)">Hotel / Food</button>
 
  <button onclick="showTab('budget',this)">Budget</button>
 
@@ -136,6 +322,8 @@ a{color:#8a4d25}
 
 <main>
 
+<!-- HOME -->
+
 <section id="home" class="active">
 
  <div class="card">
@@ -144,9 +332,11 @@ a{color:#8a4d25}
 
   <p id="intro">ဘုရားတွေ လေ့လာပါ။ သွားချင်တဲ့နေရာတွေ ရွေးပါ။ ကိုယ်ပိုင်ခရီးစဉ် ဖန်တီးပါ။</p>
 
+  <h3>My Bagan Journey</h3>
+
   <div class="progress"><div id="progressbar"></div></div>
 
-  <p id="progressText" class="sub">သွားပြီးသော ဘုရား 0 ခု</p>
+  <p id="progressText" class="sub">သွားပြီးသောနေရာ 0 ခု</p>
 
  </div>
 
@@ -154,31 +344,43 @@ a{color:#8a4d25}
 
   <h3>🧭 Quick Guide</h3>
 
-  <p>🏯 ဘုရားစာရင်းကို ရှာဖွေပြီး သွားပြီးရင် Tick လုပ်ပါ။</p>
+  <p>🏯 ဘုရားများကို ရှာဖွေပြီး သွားပြီးရင် Tick လုပ်ပါ။</p>
 
   <p>🗓️ My Plan မှာ Day အလိုက် ခရီးစဉ်စီစဉ်ပါ။</p>
 
-  <p>🌄 Sunrise / Sunset နေရာတွေကို ရှာဖွေပါ။</p>
+  <p>🌄 Sunrise / Sunset နေရာများကို ရှာဖွေပါ။</p>
 
-  <p>🍜 စားသောက်ဆိုင်နဲ့ 🏨 Hotel တွေကို Maps မှာရှာပါ။</p>
+  <p>🍜 စားသောက်ဆိုင်နှင့် 🏨 Hotel များကို ရှာပါ။</p>
+
+  <p>💰 ခရီးစရိတ်ကို မှတ်တမ်းတင်ပါ။</p>
 
  </div>
 
  <div class="card">
 
-  <h3>📌 မှတ်ချက်</h3>
+  <h3>📌 Important Information</h3>
 
-  <p class="sub">ဒီစာရင်းဟာ တိုးချဲ့နေဆဲဖြစ်ပါတယ်။ ဘုရားအားလုံးနဲ့ ရှေးဟောင်းအဆောက်အအုံအားလုံး ပါဝင်ပြီးပြီလို့ မဆိုလိုပါ။ ဝင်ရောက်ခွင့်၊ ဖွင့်ချိန်နဲ့ လမ်းအခြေအနေကို သွားမယ့်နေ့မှာ ထပ်မံစစ်ဆေးပါ။</p>
+  <p class="sub">
+
+   ဒီ App ထဲက ဘုရားစာရင်းသည် တိုးချဲ့နေဆဲဖြစ်သည်။
+
+   ပုဂံရှိ ရှေးဟောင်းနေရာအားလုံး ပါဝင်ပြီးပြီဟု မဆိုလိုပါ။
+
+   ဝင်ရောက်ခွင့်နှင့် လမ်းအခြေအနေကို သွားမည့်နေ့တွင် စစ်ဆေးပါ။
+
+  </p>
 
  </div>
 
 </section>
 
+<!-- TEMPLES -->
+
 <section id="temples">
 
- <h2>🏯 ပုဂံဘုရားနှင့် ရှေးဟောင်းနေရာများ</h2>
+ <h2>🏯 Bagan Temples & Places</h2>
 
- <p class="sub">နာမည်နဲ့ ရှာဖွေပါ။ သွားပြီးရင် Tick လုပ်ပါ။</p>
+ <p class="sub">ဘုရားအမည်ဖြင့် ရှာဖွေပါ။ သွားပြီးရင် Tick လုပ်ပါ။</p>
 
  <input id="search" placeholder="ဘုရားနာမည် ရှာရန်..." oninput="renderTemples()">
 
@@ -188,9 +390,9 @@ a{color:#8a4d25}
 
   <option value="temple">ဘုရား / စေတီ</option>
 
-  <option value="monastery">ကျောင်း / အခြား</option>
+  <option value="monastery">ကျောင်း / ပြတိုက်</option>
 
-  <option value="view">Sunrise / Sunset</option>
+  <option value="view">ရှုခင်းကြည့်ရာနေရာ</option>
 
   <option value="visited">သွားပြီးသောနေရာများ</option>
 
@@ -202,6 +404,8 @@ a{color:#8a4d25}
 
 </section>
 
+<!-- MAP -->
+
 <section id="mapview">
 
  <h2>🗺️ Bagan Map</h2>
@@ -210,7 +414,7 @@ a{color:#8a4d25}
 
  <div id="map"></div>
 
- <p class="small">Map အသုံးပြုရန် Internet လိုအပ်ပါတယ်။ တည်နေရာများသည် အနီးစပ်ဆုံးဖြစ်ပြီး သွားလာမည့်အခါ မြေပုံကို ထပ်မံစစ်ဆေးပါ။</p>
+ <p class="small">Map အသုံးပြုရန် Internet လိုအပ်ပါတယ်။ နေရာတည်နေရာများသည် အနီးစပ်ဆုံးဖြစ်သည်။</p>
 
  <button onclick="nearMe()">📍 အနီးဆုံးနေရာများ ရှာရန်</button>
 
@@ -218,23 +422,25 @@ a{color:#8a4d25}
 
 </section>
 
+<!-- PLAN -->
+
 <section id="plan">
 
  <h2>🗓️ My Bagan Travel Plan</h2>
 
- <p class="sub">ဘုရားစာရင်းထဲက Add to Plan ကိုနှိပ်ပြီး ခရီးစဉ်ထဲ ထည့်ပါ။</p>
-
  <div class="card">
 
-  <h3>ကိုယ်ပိုင်ခရီးစဉ်</h3>
+  <h3>ကိုယ်ပိုင်ခရီးစဉ်အမည်</h3>
 
-  <input id="tripName" placeholder="ခရီးစဉ်အမည် (ဥပမာ - Bagan Trip)">
+  <input id="tripName" placeholder="ဥပမာ - My Bagan Trip">
 
-  <button onclick="saveTripName()">အမည်သိမ်းရန်</button>
+  <button onclick="saveTripName()">သိမ်းရန်</button>
 
   <p id="tripTitle" class="sub"></p>
 
  </div>
+
+ <p class="sub">ဘုရားစာရင်းထဲက Add to Plan ကိုနှိပ်ပြီး နေရာများ ထည့်နိုင်ပါတယ်။</p>
 
  <div id="planList"></div>
 
@@ -242,25 +448,25 @@ a{color:#8a4d25}
 
 </section>
 
+<!-- FOOD AND HOTEL -->
+
 <section id="places">
 
- <h2>🍜 စားသောက်ဆိုင် / 🏨 Hotel</h2>
-
- <p class="sub">Google Maps မှာ ပုဂံရှိနေရာတွေကို တိုက်ရိုက်ရှာနိုင်ပါတယ်။</p>
+ <h2>🍜 Restaurants & 🏨 Hotels</h2>
 
  <div class="card">
 
-  <h3>🍜 Restaurants & Food</h3>
+  <h3>🍜 Restaurants & Local Food</h3>
 
-  <p>မြန်မာအစားအစာ၊ ဒေသစာ၊ Café၊ Tea Shop နဲ့ Restaurant များ။</p>
+  <p>မြန်မာအစားအစာ၊ ဒေသစာ၊ Restaurant များ</p>
 
-  <button onclick="mapsSearch('restaurants and local food in Bagan Myanmar')">စားသောက်ဆိုင် ရှာရန်</button>
+  <button onclick="mapsSearch('restaurants in Bagan Myanmar')">စားသောက်ဆိုင်ရှာရန်</button>
 
  </div>
 
  <div class="card">
 
-  <h3>☕ Cafés</h3>
+  <h3>☕ Cafés & Tea Shops</h3>
 
   <button onclick="mapsSearch('cafes in Bagan Myanmar')">Café ရှာရန်</button>
 
@@ -270,15 +476,23 @@ a{color:#8a4d25}
 
   <h3>🏨 Hotels & Resorts</h3>
 
-  <button onclick="mapsSearch('hotels and resorts in Bagan Myanmar')">Hotel ရှာရန်</button>
+  <button onclick="mapsSearch('hotels in Bagan Myanmar')">Hotel ရှာရန်</button>
 
  </div>
 
  <div class="card">
 
-  <h3>🚲 E-bike / Bicycle</h3>
+  <h3>🏠 Guesthouses</h3>
 
-  <button onclick="mapsSearch('e bike rental Bagan Myanmar')">ငှားရန်နေရာ ရှာရန်</button>
+  <button onclick="mapsSearch('guesthouses in Bagan Myanmar')">Guesthouse ရှာရန်</button>
+
+ </div>
+
+ <div class="card">
+
+  <h3>🚲 E-bike / Bicycle Rental</h3>
+
+  <button onclick="mapsSearch('e bike rental in Bagan Myanmar')">ငှားရန်နေရာ ရှာရန်</button>
 
  </div>
 
@@ -286,29 +500,31 @@ a{color:#8a4d25}
 
   <h3>🚕 Taxi / Car Rental</h3>
 
-  <button onclick="mapsSearch('taxi car rental Bagan Myanmar')">ကားငှားရန် ရှာရန်</button>
+  <button onclick="mapsSearch('taxi car rental in Bagan Myanmar')">ကားငှားရန် ရှာရန်</button>
 
  </div>
 
  <div class="card">
 
-  <h3>🏥 ဆေးရုံ / ဆေးဆိုင်</h3>
+  <h3>🏥 Hospital / Pharmacy</h3>
 
-  <button onclick="mapsSearch('hospital pharmacy Nyaung U Bagan Myanmar')">အနီးဆုံးနေရာ ရှာရန်</button>
+  <button onclick="mapsSearch('hospital pharmacy in Nyaung U Bagan Myanmar')">ဆေးရုံ / ဆေးဆိုင်ရှာရန်</button>
 
  </div>
 
  <div class="card">
 
-  <h3>🚌 သွားလာရေး</h3>
+  <h3>🚌 Transportation</h3>
 
-  <button onclick="mapsSearch('Nyaung U airport Bagan Myanmar')">လေဆိပ် ရှာရန်</button>
+  <button onclick="mapsSearch('Nyaung U airport Myanmar')">လေဆိပ်ရှာရန်</button>
 
-  <button class="light" onclick="mapsSearch('Bagan bus station Myanmar')">ကားဂိတ် ရှာရန်</button>
+  <button class="light" onclick="mapsSearch('Bagan bus station Myanmar')">ကားဂိတ်ရှာရန်</button>
 
  </div>
 
 </section>
+
+<!-- BUDGET -->
 
 <section id="budget">
 
@@ -332,6 +548,8 @@ a{color:#8a4d25}
 
 </section>
 
+<!-- CHECKLIST -->
+
 <section id="checklist">
 
  <h2>🎒 Travel Checklist</h2>
@@ -350,11 +568,17 @@ a{color:#8a4d25}
 
 </main>
 
-<footer>Bagan Travel Companion · Made for Bagan lovers ❤️</footer>
+<footer>
+
+ Bagan Travel Companion · Made for Bagan lovers ❤️
+
+</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+
+// BAGAN PLACES DATABASE
 
 const places=[
 
@@ -362,15 +586,15 @@ const places=[
 
 {id:2,my:"သဗ္ဗညုဘုရား",en:"Thatbyinnyu Temple",type:"temple",lat:21.1712,lng:94.8627,desc:"ပုဂံရှိ အမြင့်ဆုံးဘုရားများထဲမှ တစ်ဆူဖြစ်ပြီး ၁၂ ရာစုကာလနှင့် ဆက်စပ်သည်။"},
 
-{id:3,my:"ဓမ္မရံကြီးဘုရား",en:"Dhammayangyi Temple",type:"temple",lat:21.1658,lng:94. ನಿಮ? 0,desc:"ပုဂံတွင် အရွယ်အစားကြီးမားသော ဂူဘုရားတစ်ဆူဖြစ်သည်။"},
+{id:3,my:"ဓမ္မရံကြီးဘုရား",en:"Dhammayangyi Temple",type:"temple",lat:21.1658,lng:94.8740,desc:"ပုဂံတွင် အရွယ်အစားကြီးမားသော ဂူဘုရားတစ်ဆူဖြစ်သည်။"},
 
-{id:4,my:"ရွှေစည်းခုံစေတီ",en:"Shwezigon Pagoda",type:"temple",lat:21.195,lng:94. ನ? 0,desc:"ညောင်ဦးအနီးရှိ ရွှေစည်းခုံစေတီသည် ပုဂံခေတ်၏ အရေးပါသော စေတီတော်ဖြစ်သည်။"},
+{id:4,my:"ရွှေစည်းခုံစေတီ",en:"Shwezigon Pagoda",type:"temple",lat:21.1950,lng:94.8940,desc:"ညောင်ဦးအနီးရှိ ရွှေစည်းခုံစေတီသည် ပုဂံခေတ်၏ အရေးပါသော စေတီတော်ဖြစ်သည်။"},
 
 {id:5,my:"ထီးလိုမင်းလိုဘုရား",en:"Htilominlo Temple",type:"temple",lat:21.1814,lng:94.8805,desc:"ပုဂံခေတ်နှောင်းပိုင်း၏ ထင်ရှားသော ဂူဘုရားတစ်ဆူဖြစ်သည်။"},
 
 {id:6,my:"ဆူလမဏိဘုရား",en:"Sulamani Temple",type:"temple",lat:21.1587,lng:94.8755,desc:"လက်ရာမြောက်သော အုတ်နံရံနှင့် အတွင်းပိုင်းအလှဆင်မှုများကြောင့် ထင်ရှားသည်။"},
 
-{id:7,my:"ဂူပြောက်ကြီးဘုရား",en:"Gubyaukgyi Temple (Myinkaba)",type:"temple",lat:21.1517,lng:94.8625,desc:"နံရံဆေးရေးပန်းချီများကြောင့် လူသိများသော ဂူဘုရားဖြစ်သည်။"},
+{id:7,my:"ဂူပြောက်ကြီးဘုရား",en:"Gubyaukgyi Temple",type:"temple",lat:21.1517,lng:94.8625,desc:"နံရံဆေးရေးပန်းချီများကြောင့် လူသိများသော ဂူဘုရားဖြစ်သည်။"},
 
 {id:8,my:"မနူဟာဘုရား",en:"Manuha Temple",type:"temple",lat:21.1512,lng:94.8614,desc:"မနူဟာမင်းနှင့် ဆက်စပ်သော ဘုရားဖြစ်ပြီး အတွင်းရှိ ရုပ်ပွားတော်များမှာ ထူးခြားသည်။"},
 
@@ -378,47 +602,39 @@ const places=[
 
 {id:10,my:"ဘူးဘုရား",en:"Bupaya",type:"temple",lat:21.1748,lng:94.8611,desc:"ဧရာဝတီမြစ်ကမ်းနားရှိ စေတီတော်တစ်ဆူဖြစ်သည်။"},
 
-{id:11,my:"ဓမ္မရာဇိကစေတီ",en:"Dhammayazika Pagoda",type:"temple",lat:21.133,lng:94.882,desc:"ငါးထောင့်ပုံစံ စေတီတော်အဖြစ် ထင်ရှားသည်။"},
+{id:11,my:"ဓမ္မရာဇိကစေတီ",en:"Dhammayazika Pagoda",type:"temple",lat:21.1330,lng:94.8820,desc:"ငါးထောင့်ပုံစံ စေတီတော်အဖြစ် ထင်ရှားသည်။"},
 
-{id:12,my:"အပယ်ရတနာဘုရား",en:"Apeyadana Temple",type:"temple",lat:21.151,lng:94.873,desc:"ပုဂံခေတ် နံရံဆေးရေးပန်းချီများနှင့် ဆက်စပ်သော ဘုရားဖြစ်သည်။"},
+{id:12,my:"အပယ်ရတနာဘုရား",en:"Apeyadana Temple",type:"temple",lat:21.1510,lng:94.8730,desc:"ပုဂံခေတ် နံရံဆေးရေးပန်းချီများနှင့် ဆက်စပ်သော ဘုရားဖြစ်သည်။"},
 
-{id:13,my:"ပုထိုးသမားကြီး",en:"Pahtothamya Temple",type:"temple",lat:21.169,lng:94.864,desc:"ပုဂံ၏ ရှေးဟောင်းဂူဘုရားများထဲမှ တစ်ဆူဖြစ်သည်။"},
+{id:13,my:"ပုထိုးသမားကြီး",en:"Pahtothamya Temple",type:"temple",lat:21.1690,lng:94.8640,desc:"ပုဂံ၏ ရှေးဟောင်းဂူဘုရားများထဲမှ တစ်ဆူဖြစ်သည်။"},
 
-{id:14,my:"လောကနန္ဒာစေတီ",en:"Lawkananda Pagoda",type:"temple",lat:21.139,lng:94.858,desc:"ဧရာဝတီမြစ်ကမ်းနားတွင် တည်ရှိသော စေတီတော်ဖြစ်သည်။"},
+{id:14,my:"လောကနန္ဒာစေတီ",en:"Lawkananda Pagoda",type:"temple",lat:21.1390,lng:94.8580,desc:"ဧရာဝတီမြစ်ကမ်းနားတွင် တည်ရှိသော စေတီတော်ဖြစ်သည်။"},
 
-{id:15,my:"မဟာဗောဓိဘုရား",en:"Mahabodhi Temple",type:"temple",lat:21.171,lng:94.862,desc:"ဗုဒ္ဓဂယာ မဟာဗောဓိပုံစံကို အခြေခံတည်ဆောက်ထားသော ဘုရားဖြစ်သည်။"},
+{id:15,my:"မဟာဗောဓိဘုရား",en:"Mahabodhi Temple",type:"temple",lat:21.1710,lng:94.8620,desc:"ဗုဒ္ဓဂယာ မဟာဗောဓိပုံစံကို အခြေခံတည်ဆောက်ထားသော ဘုရားဖြစ်သည်။"},
 
-{id:16,my:"နဂါးရုံဘုရား",en:"Nagayon Temple",type:"temple",lat:21.149,lng:94.86,desc:"မြွေနဂါးနှင့် ဆက်စပ်သော ဗုဒ္ဓရုပ်ပွားတော်လက်ရာများရှိသည်။"},
+{id:16,my:"နဂါးရုံဘုရား",en:"Nagayon Temple",type:"temple",lat:21.1490,lng:94.8600,desc:"မြွေနဂါးနှင့် ဆက်စပ်သော ဗုဒ္ဓရုပ်ပွားတော်လက်ရာများရှိသည်။"},
 
-{id:17,my:"မင်္ဂလာစေတီ",en:"Mingala Zedi",type:"temple",lat:21.164,lng:94.86,desc:"ပုဂံခေတ်နှောင်းပိုင်း စေတီတော်တစ်ဆူဖြစ်သည်။"},
+{id:17,my:"မင်္ဂလာစေတီ",en:"Mingala Zedi",type:"temple",lat:21.1640,lng:94.8600,desc:"ပုဂံခေတ်နှောင်းပိုင်း စေတီတော်တစ်ဆူဖြစ်သည်။"},
 
-{id:18,my:"ဘုရားသုံးဆူ",en:"Three Temples",type:"temple",lat:21.174,lng:94.866,desc:"ပုဂံရှေးဟောင်းဘုရားအစုအဝေးတစ်ခုဖြစ်သည်။"},
+{id:18,my:"အာနန္ဒာအိုကာ",en:"Ananda Ok Kyaung",type:"monastery",lat:21.1720,lng:94.8680,desc:"အာနန္ဒာဘုရားအနီးရှိ ရှေးဟောင်းကျောင်းဆောင်ဖြစ်သည်။"},
 
-{id:19,my:"အာနန္ဒာအိုကာ",en:"Ananda Ok Kyaung",type:"monastery",lat:21.172,lng:94.868,desc:"အာနန္ဒာဘုရားအနီးရှိ ရှေးဟောင်းကျောင်းဆောင်ဖြစ်သည်။"},
+{id:19,my:"ပုဂံရှေးဟောင်းပြတိုက်",en:"Bagan Archaeological Museum",type:"monastery",lat:21.1690,lng:94.8600,desc:"ပုဂံဒေသ၏ ရှေးဟောင်းပစ္စည်းများနှင့် သမိုင်းကြောင်းကို လေ့လာနိုင်သော ပြတိုက်ဖြစ်သည်။"},
 
-{id:20,my:"ပုဂံရှေးဟောင်းပြတိုက်",en:"Bagan Archaeological Museum",type:"monastery",lat:21.169,lng:94.86,desc:"ပုဂံဒေသ၏ ရှေးဟောင်းပစ္စည်းများနှင့် သမိုင်းကြောင်းကို လေ့လာနိုင်သော ပြတိုက်ဖြစ်သည်။"},
+{id:20,my:"နန်းမြင့်မျှော်စင်",en:"Nan Myint Tower",type:"view",lat:21.1450,lng:94.8800,desc:"ပုဂံဒေသ၏ ရှုခင်းကို ကြည့်ရှုနိုင်သော မျှော်စင်ဖြစ်သည်။"},
 
-{id:21,my:"နန်းမြင့်မျှော်စင်",en:"Nan Myint Tower",type:"view",lat:21.145,lng:94.88,desc:"ပုဂံဒေသ၏ ရှုခင်းကို ကြည့်ရှုနိုင်သော မျှော်စင်ဖြစ်သည်။"},
+{id:21,my:"မင်းနန်သူဒေသ",en:"Minnanthu Area",type:"view",lat:21.1330,lng:94.8800,desc:"ပုဂံအရှေ့ဘက်ရှိ ရှေးဟောင်းဘုရားများနှင့် ကျေးရွာဒေသဖြစ်သည်။"},
 
-{id:22,my:"ဆူလမဏိရှုခင်းနေရာ",en:"Sulamani Viewpoint",type:"view",lat:21.158,lng:94.876,desc:"နေဝင်ချိန်ရှုခင်းကြည့်ရာနေရာများထဲမှ တစ်ခုဖြစ်သည်။"},
+{id:22,my:"တန့်ကြည်တောင်",en:"Tantkyitaung",type:"view",lat:21.1900,lng:94.7800,desc:"ပုဂံဒေသအနီးရှိ တောင်ပေါ်ဘုရားဖူးနှင့် ရှုခင်းကြည့်ရာနေရာဖြစ်သည်။"},
 
-{id:23,my:"ညောင်လှဖက်ကန်",en:"Nyaunglaphak Lake",type:"view",lat:21.17,lng:94.89,desc:"နေဝင်ချိန်ရှုခင်းကြည့်နိုင်သော နေရာတစ်ခုဖြစ်သည်။"},
+{id:23,my:"ရွှေဆံတော်ဘုရား",en:"Shwesandaw Pagoda",type:"temple",lat:21.1660,lng:94.8620,desc:"ပုဂံ၏ ထင်ရှားသော စေတီတော်တစ်ဆူဖြစ်သည်။"},
 
-{id:24,my:"အိုးထိန်ကုန်း အရှေ့",en:"Ohhteingon East",type:"view",lat:21.16,lng:94.89,desc:"ပုဂံဒေသ၏ နေဝင်ချိန်ရှုခင်းကြည့်ရာနေရာတစ်ခုဖြစ်သည်။"},
+{id:24,my:"မြင်းကပါဂူပြောက်ကြီး",en:"Myinkaba Gubyaukgyi",type:"temple",lat:21.1517,lng:94.8625,desc:"နံရံဆေးရေးပန်းချီများနှင့် ဆက်စပ်သော ရှေးဟောင်းဂူဘုရားဖြစ်သည်။"},
 
-{id:25,my:"အိုးထိန်ကုန်း အနောက်",en:"Ohhteingon West",type:"view",lat:21.16,lng:94.87,desc:"ပုဂံဒေသ၏ ရှုခင်းကြည့်ရာနေရာတစ်ခုဖြစ်သည်။"},
-
-{id:26,my:"ကျောက်မျက်မော်",en:"Kyaukmyatmaw",type:"view",lat:21.15,lng:94.89,desc:"နေဝင်ချိန်ကြည့်ရှုနိုင်သော နေရာများထဲမှ တစ်ခုဖြစ်သည်။"},
-
-{id:27,my:"မင်းနန်သူကန်",en:"Minnanthu Lake",type:"view",lat:21.13,lng:94.88,desc:"ပုဂံအရှေ့ဘက်ဒေသရှိ ရှုခင်းကြည့်ရာနေရာဖြစ်သည်။"},
-
-{id:28,my:"ကိုမောက်ကန်",en:"Komauk Lake",type:"view",lat:21.14,lng:94.9,desc:"ပုဂံဒေသရှိ ရေကန်နှင့် သဘာဝရှုခင်းနေရာဖြစ်သည်။"},
-
-{id:29,my:"တန့်ကြည်တောင်",en:"Tantkyitaung",type:"view",lat:21.19,lng:94.78,desc:"ပုဂံဒေသအနီးရှိ တောင်ပေါ်ဘုရားဖူးနှင့် ရှုခင်းကြည့်ရာနေရာဖြစ်သည်။"},
-
-{id:30,my:"တူရင်တောင်",en:"Tuyintaung",type:"view",lat:21.08,lng:94.91,desc:"ပုဂံဒေသအနီးရှိ တောင်တန်းရှုခင်းနေရာဖြစ်သည်။"}
+{id:25,my:"အရှေ့ဘက်ပုထိုးများ",en:"Eastern Bagan Temples",type:"temple",lat:21.1600,lng:94.8900,desc:"ပုဂံအရှေ့ဘက်ဒေသရှိ ရှေးဟောင်းဘုရားအစုအဝေးများကို လေ့လာရန်။"}
 
 ];
+
+// SAVED DATA
 
 let lang="my";
 
@@ -428,9 +644,31 @@ let plan=JSON.parse(localStorage.getItem("baganPlan")||"[]");
 
 let expenses=JSON.parse(localStorage.getItem("baganExpenses")||"[]");
 
-let checks=JSON.parse(localStorage.getItem("baganChecks")||"null")||["မှတ်ပုံတင် / Passport","ဖုန်းနှင့် Charger","Power bank","အဝတ်အစား","နေကာမျက်မှန် / ဦးထုပ်","Sunscreen","ငွေသား","သောက်ရေ","ဆေးဝါး"];
+let checks=JSON.parse(localStorage.getItem("baganChecks")||"null")||[
 
-let map,markers=[];
+"မှတ်ပုံတင် / Passport",
+
+"ဖုန်းနှင့် Charger",
+
+"Power bank",
+
+"အဝတ်အစား",
+
+"နေကာမျက်မှန် / ဦးထုပ်",
+
+"Sunscreen",
+
+"ငွေသား",
+
+"သောက်ရေ",
+
+"ဆေးဝါး"
+
+];
+
+let map=null;
+
+// NAVIGATION
 
 function showTab(id,btn){
 
@@ -442,9 +680,15 @@ function showTab(id,btn){
 
  btn.classList.add("active");
 
- if(id==="mapview")setTimeout(initMap,150);
+ if(id==="mapview"){
+
+  setTimeout(initMap,200);
+
+ }
 
 }
+
+// LANGUAGE
 
 function toggleLang(){
 
@@ -452,19 +696,43 @@ function toggleLang(){
 
  document.querySelector(".lang").textContent=lang==="my"?"English":"မြန်မာ";
 
- document.getElementById("subtitle").textContent=lang==="my"?"ပုဂံခရီးစဉ်အတွက် ကိုယ်ပိုင်လမ်းညွှန်":"Your personal guide to Bagan";
+ document.getElementById("subtitle").textContent=
 
- document.getElementById("welcome").textContent=lang==="my"?"ပုဂံခရီးစဉ်မှ ကြိုဆိုပါတယ် 🌅":"Welcome to Bagan 🌅";
+ lang==="my"?"ပုဂံခရီးစဉ်အတွက် ကိုယ်ပိုင်လမ်းညွှန်":"Your personal Bagan travel guide";
 
- document.getElementById("intro").textContent=lang==="my"?"ဘုရားတွေ လေ့လာပါ။ သွားချင်တဲ့နေရာတွေ ရွေးပါ။ ကိုယ်ပိုင်ခရီးစဉ် ဖန်တီးပါ။":"Explore temples, choose places and create your own itinerary.";
+ document.getElementById("welcome").textContent=
+
+ lang==="my"?"ပုဂံခရီးစဉ်မှ ကြိုဆိုပါတယ် 🌅":"Welcome to Bagan 🌅";
+
+ document.getElementById("intro").textContent=
+
+ lang==="my"?"ဘုရားတွေ လေ့လာပါ။ သွားချင်တဲ့နေရာတွေ ရွေးပါ။ ကိုယ်ပိုင်ခရီးစဉ် ဖန်တီးပါ။":"Explore temples, choose places and create your own trip.";
 
  renderTemples();
 
+ renderPlan();
+
 }
 
-function nameOf(p){return lang==="my"?p.my:p.en}
+// PLACE NAMES
 
-function typeName(p){return p.type==="view"?"Sunrise / Sunset":p.type==="monastery"?"ကျောင်း / အခြား":"ဘုရား / စေတီ"}
+function nameOf(p){
+
+ return lang==="my"?p.my:p.en;
+
+}
+
+function typeName(p){
+
+ if(p.type==="view")return "Viewpoint";
+
+ if(p.type==="monastery")return "Museum / Monastery";
+
+ return "Temple / Pagoda";
+
+}
+
+// TEMPLE LIST
 
 function renderTemples(){
 
@@ -474,13 +742,15 @@ function renderTemples(){
 
  let list=places.filter(p=>{
 
- let match=(p.my+" "+p.en).toLowerCase().includes(q);
+  let match=(p.my+" "+p.en).toLowerCase().includes(q);
 
- let type=f==="all"||f==="visited"||f==="todo"||p.type===f;
+  let type=f==="all"||f==="visited"||f==="todo"||p.type===f;
 
- let status=f==="visited"?visited.includes(p.id):f==="todo"?!visited.includes(p.id):true;
+  let status=f==="visited"?visited.includes(p.id):
 
- return match&&type&&status;
+  f==="todo"?!visited.includes(p.id):true;
+
+  return match&&type&&status;
 
  });
 
@@ -488,129 +758,329 @@ function renderTemples(){
 
  <div class="card">
 
- <div class="cardhead"><h3>${nameOf(p)}</h3><span class="tag">${typeName(p)}</span></div>
+  <div class="cardhead">
 
- <p>${p.desc}</p>
+   <h3>${nameOf(p)}</h3>
 
- <div class="actions">
+   <span class="tag">${typeName(p)}</span>
 
- <button onclick="toggleVisited(${p.id})">${visited.includes(p.id)?"✓ သွားပြီးပြီ":"☐ Visited"}</button>
+  </div>
 
- <button class="light" onclick="addPlan(${p.id})">＋ Add to Plan</button>
+  <p>${p.desc}</p>
 
- <button class="light" onclick="directions(${p.lat},${p.lng})">လမ်းညွှန်</button>
+  <div class="actions">
 
- </div></div>`).join("")||"<p>မတွေ့ပါ။</p>";
+   <button onclick="toggleVisited(${p.id})">
+
+   ${visited.includes(p.id)?"✓ သွားပြီးပြီ":"☐ Visited"}
+
+   </button>
+
+   <button class="light" onclick="addPlan(${p.id})">
+
+   ＋ Add to Plan
+
+   </button>
+
+   <button class="light" onclick="directions(${p.lat},${p.lng})">
+
+   လမ်းညွှန်
+
+   </button>
+
+  </div>
+
+ </div>
+
+ `).join("")||"<p>မတွေ့ပါ။</p>";
 
  updateProgress();
 
 }
 
+// VISITED
+
 function toggleVisited(id){
 
- visited=visited.includes(id)?visited.filter(x=>x!==id):[...visited,id];
+ visited=visited.includes(id)?
 
- localStorage.setItem("baganVisited",JSON.stringify(visited));renderTemples();
+ visited.filter(x=>x!==id):
+
+ [...visited,id];
+
+ localStorage.setItem("baganVisited",JSON.stringify(visited));
+
+ renderTemples();
 
 }
+
+// PROGRESS
 
 function updateProgress(){
 
  let count=visited.length;
 
- document.getElementById("progressText").textContent=`သွားပြီးသောနေရာ ${count} / ${places.length} ခု`;
+ document.getElementById("progressText").textContent=
 
- document.getElementById("progressbar").style.width=(count/places.length*100)+"%";
+ `သွားပြီးသောနေရာ ${count} / ${places.length} ခု`;
+
+ document.getElementById("progressbar").style.width=
+
+ (count/places.length*100)+"%";
 
 }
+
+// PLAN
 
 function addPlan(id){
 
  if(!plan.some(x=>x.id===id)){
 
- plan.push({id,day:1});
+  plan.push({id:id,day:1});
 
- localStorage.setItem("baganPlan",JSON.stringify(plan));
+  localStorage.setItem("baganPlan",JSON.stringify(plan));
 
- renderPlan();
+  renderPlan();
 
- alert("Plan ထဲထည့်ပြီးပါပြီ။");
+  alert("Plan ထဲထည့်ပြီးပါပြီ။");
 
- }else alert("ဒီနေရာက Plan ထဲမှာ ရှိပြီးသားပါ။");
+ }else{
+
+  alert("ဒီနေရာက Plan ထဲမှာ ရှိပြီးသားပါ။");
+
+ }
 
 }
 
 function renderPlan(){
 
- document.getElementById("planList").innerHTML=plan.map((x,i)=>{
+ document.getElementById("planList").innerHTML=
 
- let p=places.find(a=>a.id===x.id);if(!p)return "";
+ plan.map((x,i)=>{
 
- return `<div class="card"><div class="cardhead"><h3>${nameOf(p)}</h3><span class="tag">Day ${x.day}</span></div>
+  let p=places.find(a=>a.id===x.id);
 
- <select onchange="changeDay(${i},this.value)">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${n===x.day?"selected":""}>Day ${n}</option>`).join("")}</select>
+  if(!p)return "";
 
- <button class="light" onclick="removePlan(${i})">ဖယ်ရှားရန်</button></div>`;
+  return `
+
+  <div class="card">
+
+   <div class="cardhead">
+
+    <h3>${nameOf(p)}</h3>
+
+    <span class="tag">Day ${x.day}</span>
+
+   </div>
+
+   <select onchange="changeDay(${i},this.value)">
+
+    ${[1,2,3,4,5,6,7].map(n=>
+
+    `<option value="${n}" ${n===x.day?"selected":""}>Day ${n}</option>`
+
+    ).join("")}
+
+   </select>
+
+   <button class="light" onclick="removePlan(${i})">ဖယ်ရှားရန်</button>
+
+   <button class="light" onclick="directions(${p.lat},${p.lng})">လမ်းညွှန်</button>
+
+  </div>
+
+  `;
 
  }).join("")||"<p>ဘုရားစာရင်းထဲက Add to Plan ကိုနှိပ်ပါ။</p>";
 
 }
 
-function changeDay(i,v){plan[i].day=Number(v);localStorage.setItem("baganPlan",JSON.stringify(plan));renderPlan()}
+function changeDay(i,v){
 
-function removePlan(i){plan.splice(i,1);localStorage.setItem("baganPlan",JSON.stringify(plan));renderPlan()}
+ plan[i].day=Number(v);
 
-function clearPlan(){if(confirm("Plan အားလုံးဖျက်မှာ သေချာပါသလား။")){plan=[];localStorage.setItem("baganPlan","[]");renderPlan()}}
+ localStorage.setItem("baganPlan",JSON.stringify(plan));
 
-function saveTripName(){let n=document.getElementById("tripName").value;localStorage.setItem("baganTripName",n);document.getElementById("tripTitle").textContent=n}
+ renderPlan();
 
-function mapsSearch(q){window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),"_blank")}
+}
 
-function directions(lat,lng){window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,"_blank")}
+function removePlan(i){
+
+ plan.splice(i,1);
+
+ localStorage.setItem("baganPlan",JSON.stringify(plan));
+
+ renderPlan();
+
+}
+
+function clearPlan(){
+
+ if(confirm("Plan အားလုံးဖျက်မှာ သေချာပါသလား။")){
+
+  plan=[];
+
+  localStorage.setItem("baganPlan","[]");
+
+  renderPlan();
+
+ }
+
+}
+
+function saveTripName(){
+
+ let n=document.getElementById("tripName").value;
+
+ localStorage.setItem("baganTripName",n);
+
+ document.getElementById("tripTitle").textContent=n;
+
+}
+
+// MAP
 
 function initMap(){
 
- if(map){map.invalidateSize();return}
+ if(map){
+
+  map.invalidateSize();
+
+  return;
+
+ }
 
  map=L.map("map").setView([21.17,94.87],13);
 
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
+ L.tileLayer(
+
+ "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+
+ {
+
+  attribution:"© OpenStreetMap"
+
+ }
+
+ ).addTo(map);
 
  places.forEach(p=>{
 
- let m=L.marker([p.lat,p.lng]).addTo(map).bindPopup(`<b>${p.my}</b><br>${p.en}<br><button onclick="directions(${p.lat},${p.lng})">လမ်းညွှန်</button>`);
+  L.marker([p.lat,p.lng])
 
- markers.push(m);
+  .addTo(map)
+
+  .bindPopup(
+
+  `<b>${p.my}</b><br>${p.en}<br>
+
+  <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">လမ်းညွှန်</a>`
+
+  );
 
  });
 
 }
 
+function directions(lat,lng){
+
+ window.open(
+
+ `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+
+ "_blank"
+
+ );
+
+}
+
+function mapsSearch(q){
+
+ window.open(
+
+ "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),
+
+ "_blank"
+
+ );
+
+}
+
+// NEARBY
+
 function nearMe(){
 
- if(!navigator.geolocation){alert("ဒီဖုန်းမှာ Location မရနိုင်ပါ။");return}
+ if(!navigator.geolocation){
+
+  alert("ဒီဖုန်းမှာ Location မရနိုင်ပါ။");
+
+  return;
+
+ }
 
  navigator.geolocation.getCurrentPosition(pos=>{
 
- let lat=pos.coords.latitude,lng=pos.coords.longitude;
+  let lat=pos.coords.latitude;
 
- let nearest=places.map(p=>({...p,d:distance(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.d-b.d).slice(0,5);
+  let lng=pos.coords.longitude;
 
- document.getElementById("nearResult").innerHTML="<h3>အနီးဆုံးနေရာများ</h3>"+nearest.map(p=>`<div class="item">${p.my} - ${p.d.toFixed(1)} km <button onclick="directions(${p.lat},${p.lng})">လမ်းညွှန်</button></div>`).join("");
+  let nearest=places.map(p=>({
 
- },()=>alert("Location ခွင့်ပြုချက်ပေးပြီး ထပ်စမ်းကြည့်ပါ။"));
+   ...p,
+
+   d:distance(lat,lng,p.lat,p.lng)
+
+  })).sort((a,b)=>a.d-b.d).slice(0,5);
+
+  document.getElementById("nearResult").innerHTML=
+
+  "<h3>အနီးဆုံးနေရာများ</h3>"+
+
+  nearest.map(p=>`
+
+  <div class="item">
+
+   ${p.my} - ${p.d.toFixed(1)} km
+
+   <button onclick="directions(${p.lat},${p.lng})">လမ်းညွှန်</button>
+
+  </div>
+
+  `).join("");
+
+ },()=>{
+
+  alert("Location ခွင့်ပြုချက်ပေးပြီး ထပ်စမ်းကြည့်ပါ။");
+
+ });
 
 }
 
 function distance(a,b,c,d){
 
- const r=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
+ const r=6371;
 
- const z=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;
+ const x=(c-a)*Math.PI/180;
+
+ const y=(d-b)*Math.PI/180;
+
+ const z=
+
+ Math.sin(x/2)**2+
+
+ Math.cos(a*Math.PI/180)*
+
+ Math.cos(c*Math.PI/180)*
+
+ Math.sin(y/2)**2;
 
  return 2*r*Math.asin(Math.sqrt(z));
 
 }
+
+// BUDGET
 
 function addExpense(){
 
@@ -618,11 +1088,21 @@ function addExpense(){
 
  let a=Number(document.getElementById("expenseAmount").value);
 
- if(!n||!a||a<0){alert("အမည်နဲ့ ငွေပမာဏ ထည့်ပါ။");return}
+ if(!n||!a||a<0){
 
- expenses.push({n,a});localStorage.setItem("baganExpenses",JSON.stringify(expenses));
+  alert("အမည်နဲ့ ငွေပမာဏ ထည့်ပါ။");
 
- document.getElementById("expenseName").value="";document.getElementById("expenseAmount").value="";
+  return;
+
+ }
+
+ expenses.push({n,a});
+
+ localStorage.setItem("baganExpenses",JSON.stringify(expenses));
+
+ document.getElementById("expenseName").value="";
+
+ document.getElementById("expenseAmount").value="";
 
  renderExpenses();
 
@@ -632,29 +1112,117 @@ function renderExpenses(){
 
  let total=expenses.reduce((s,x)=>s+x.a,0);
 
- document.getElementById("total").textContent="စုစုပေါင်း - "+total.toLocaleString()+" ကျပ်";
+ document.getElementById("total").textContent=
 
- document.getElementById("expenseList").innerHTML=expenses.map((x,i)=>`<div class="item">${x.n} — ${x.a.toLocaleString()} ကျပ် <button class="light" onclick="removeExpense(${i})">ဖျက်</button></div>`).join("");
+ "စုစုပေါင်း - "+total.toLocaleString()+" ကျပ်";
+
+ document.getElementById("expenseList").innerHTML=
+
+ expenses.map((x,i)=>`
+
+ <div class="item">
+
+  ${x.n} — ${x.a.toLocaleString()} ကျပ်
+
+  <button class="light" onclick="removeExpense(${i})">ဖျက်</button>
+
+ </div>
+
+ `).join("");
 
 }
 
-function removeExpense(i){expenses.splice(i,1);localStorage.setItem("baganExpenses",JSON.stringify(expenses));renderExpenses()}
+function removeExpense(i){
+
+ expenses.splice(i,1);
+
+ localStorage.setItem("baganExpenses",JSON.stringify(expenses));
+
+ renderExpenses();
+
+}
+
+// CHECKLIST
 
 function renderChecks(){
 
- document.getElementById("checkItems").innerHTML=checks.map((x,i)=>`<div class="item"><label><input type="checkbox"> ${x} <button class="light" onclick="removeCheck(${i})">ဖျက်</button></label></div>`).join("");
+ document.getElementById("checkItems").innerHTML=
+
+ checks.map((x,i)=>`
+
+ <div class="item">
+
+  <label>
+
+   <input type="checkbox" onchange="saveCheckState()">
+
+   ${x}
+
+   <button class="light" onclick="removeCheck(${i})">ဖျက်</button>
+
+  </label>
+
+ </div>
+
+ `).join("");
 
 }
 
-function addCheck(){let x=document.getElementById("newCheck").value.trim();if(x){checks.push(x);localStorage.setItem("baganChecks",JSON.stringify(checks));document.getElementById("newCheck").value="";renderChecks()}}
+function saveCheckState(){
 
-function removeCheck(i){checks.splice(i,1);localStorage.setItem("baganChecks",JSON.stringify(checks));renderChecks()}
+ let states=[...document.querySelectorAll("#checkItems input")]
 
-renderTemples();renderPlan();renderExpenses();renderChecks();
+ .map(x=>x.checked);
 
-document.getElementById("tripTitle").textContent=localStorage.getItem("baganTripName")||"";
+ localStorage.setItem("baganCheckStates",JSON.stringify(states));
 
-document.getElementById("tripName").value=localStorage.getItem("baganTripName")||"";
+}
+
+function addCheck(){
+
+ let x=document.getElementById("newCheck").value.trim();
+
+ if(x){
+
+  checks.push(x);
+
+  localStorage.setItem("baganChecks",JSON.stringify(checks));
+
+  document.getElementById("newCheck").value="";
+
+  renderChecks();
+
+ }
+
+}
+
+function removeCheck(i){
+
+ checks.splice(i,1);
+
+ localStorage.setItem("baganChecks",JSON.stringify(checks));
+
+ renderChecks();
+
+}
+
+// LOAD SAVED INFORMATION
+
+renderTemples();
+
+renderPlan();
+
+renderExpenses();
+
+renderChecks();
+
+document.getElementById("tripTitle").textContent=
+
+localStorage.getItem("baganTripName")||"";
+
+document.getElementById("tripName").value=
+
+localStorage.getItem("baganTripName")||"";
 
 </script>
 
