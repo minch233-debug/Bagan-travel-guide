@@ -1,1 +1,431 @@
 
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#8b5e3c">
+
+  <title>Bagan Travel Guide</title>
+
+  <link rel="stylesheet"
+
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+    body {
+
+      margin: 0;
+
+      font-family: Arial, sans-serif;
+
+      background: #fffaf2;
+
+      color: #382719;
+
+    }
+
+    header {
+
+      background: #8b5e3c;
+
+      color: white;
+
+      padding: 25px 15px;
+
+      text-align: center;
+
+    }
+
+    header h1 {
+
+      margin: 0 0 8px;
+
+      font-size: 28px;
+
+    }
+
+    header p {
+
+      margin: 0;
+
+    }
+
+    .language {
+
+      text-align: right;
+
+      padding: 12px;
+
+    }
+
+    button {
+
+      background: #8b5e3c;
+
+      color: white;
+
+      border: none;
+
+      padding: 10px 16px;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+
+      font-size: 14px;
+
+    }
+
+    .intro {
+
+      padding: 15px;
+
+      text-align: center;
+
+    }
+
+    #map {
+
+      height: 350px;
+
+      width: 100%;
+
+      border-radius: 12px;
+
+    }
+
+    .map-area {
+
+      padding: 10px;
+
+    }
+
+    h2 {
+
+      text-align: center;
+
+      color: #8b5e3c;
+
+    }
+
+    .temples {
+
+      padding: 10px;
+
+    }
+
+    .temple-card {
+
+      background: white;
+
+      margin: 15px 0;
+
+      padding: 18px;
+
+      border-radius: 12px;
+
+      box-shadow: 0 2px 8px #00000015;
+
+    }
+
+    .temple-card h3 {
+
+      color: #8b5e3c;
+
+      margin-top: 0;
+
+    }
+
+    .temple-card p {
+
+      line-height: 1.7;
+
+    }
+
+    .route-button {
+
+      display: inline-block;
+
+      text-decoration: none;
+
+      background: #8b5e3c;
+
+      color: white;
+
+      padding: 10px 14px;
+
+      border-radius: 8px;
+
+      margin-top: 8px;
+
+    }
+
+    footer {
+
+      background: #8b5e3c;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 18px;
+
+      margin-top: 20px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Bagan Travel Guide</h1>
+
+    <p>Discover the Ancient City of Myanmar</p>
+
+  </header>
+
+  <div class="language">
+
+    <button onclick="changeLanguage()" id="langButton">
+
+      မြန်မာဘာသာ
+
+    </button>
+
+  </div>
+
+  <section class="intro">
+
+    <h2 id="welcome">Welcome to Bagan</h2>
+
+    <p id="introText">
+
+      Explore the beautiful temples and history of ancient Bagan.
+
+    </p>
+
+  </section>
+
+  <div class="map-area">
+
+    <h2 id="mapTitle">Temple Map</h2>
+
+    <div id="map"></div>
+
+  </div>
+
+  <section class="temples">
+
+    <h2 id="templeTitle">Famous Temples</h2>
+
+    <div id="templeList"></div>
+
+  </section>
+
+  <footer>
+
+    <p>Bagan Travel Guide</p>
+
+    <p>Explore • Learn • Discover</p>
+
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+
+    const temples = [
+
+      {
+
+        name: "Ananda Temple",
+
+        burmese: "အာနန္ဒာဘုရား",
+
+        lat: 21.1680,
+
+        lng: 94.8678,
+
+        history: "Built in 1105 AD during the reign of King Kyanzittha. It is one of the finest and best-preserved temples in Bagan.",
+
+        historyMm: "ကျန်စစ်သားမင်း လက်ထက် ၁၁၀၅ ခုနှစ်ခန့်တွင် တည်ဆောက်ခဲ့သော ဘုရားဖြစ်သည်။ ပုဂံ၏ အလှပဆုံးနှင့် ထိန်းသိမ်းမှုကောင်းမွန်သော ဘုရားများထဲမှ တစ်ဆူဖြစ်သည်။"
+
+      },
+
+      {
+
+        name: "Thatbyinnyu Temple",
+
+        burmese: "သဗ္ဗညုဘုရား",
+
+        lat: 21.1705,
+
+        lng: 94.8622,
+
+        history: "Built in the 12th century during the reign of King Alaungsithu. It is one of the tallest temples in Bagan.",
+
+        historyMm: "အလောင်းစည်သူမင်း လက်ထက် ၁၂ ရာစုတွင် တည်ဆောက်ခဲ့သည်။ ပုဂံရှိ အမြင့်ဆုံး ဘုရားများထဲမှ တစ်ဆူဖြစ်သည်။"
+
+      },
+
+      {
+
+        name: "Dhammayangyi Temple",
+
+        burmese: "ဓမ္မရံကြီးဘုရား",
+
+        lat: 21.1671,
+
+        lng: 94.8750,
+
+        history: "Built during the reign of King Narathu in the 12th century. It is famous for its massive structure and distinctive brickwork.",
+
+        historyMm: "နရသူမင်း လက်ထက် ၁၂ ရာစုတွင် တည်ဆောက်ခဲ့သည်။ ကြီးမားသော အဆောက်အအုံနှင့် အုတ်စီလက်ရာများကြောင့် ထင်ရှားသည်။"
+
+      }
+
+    ];
+
+    let isMyanmar = false;
+
+    const map = L.map('map').setView([21.17, 94.87], 14);
+
+    L.tileLayer(
+
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+
+      {
+
+        attribution: '&copy; OpenStreetMap contributors'
+
+      }
+
+    ).addTo(map);
+
+    temples.forEach(temple => {
+
+      L.marker([temple.lat, temple.lng])
+
+        .addTo(map)
+
+        .bindPopup(temple.name);
+
+    });
+
+    function showTemples() {
+
+      const list = document.getElementById('templeList');
+
+      list.innerHTML = '';
+
+      temples.forEach(temple => {
+
+        const name = isMyanmar ? temple.burmese : temple.name;
+
+        const history = isMyanmar
+
+          ? temple.historyMm
+
+          : temple.history;
+
+        const card = document.createElement('div');
+
+        card.className = 'temple-card';
+
+        const heading = document.createElement('h3');
+
+        heading.textContent = name;
+
+        const description = document.createElement('p');
+
+        description.textContent = history;
+
+        const route = document.createElement('a');
+
+        route.className = 'route-button';
+
+        route.href =
+
+          'https://www.google.com/maps/dir/?api=1&destination='
+
+          + temple.lat + ',' + temple.lng;
+
+        route.target = '_blank';
+
+        route.rel = 'noopener';
+
+        route.textContent = isMyanmar
+
+          ? 'လမ်းညွှန်ကြည့်ရန်'
+
+          : 'Get Directions';
+
+        card.appendChild(heading);
+
+        card.appendChild(description);
+
+        card.appendChild(route);
+
+        list.appendChild(card);
+
+      });
+
+    }
+
+    function changeLanguage() {
+
+      isMyanmar = !isMyanmar;
+
+      document.getElementById('langButton').textContent =
+
+        isMyanmar ? 'English' : 'မြန်မာဘာသာ';
+
+      document.getElementById('welcome').textContent =
+
+        isMyanmar ? 'ပုဂံမှ ကြိုဆိုပါတယ်' : 'Welcome to Bagan';
+
+      document.getElementById('introText').textContent =
+
+        isMyanmar
+
+        ? 'ရှေးဟောင်းပုဂံမြို့၏ ဘုရားများနှင့် သမိုင်းကြောင်းများကို လေ့လာလိုက်ပါ။'
+
+        : 'Explore the beautiful temples and history of ancient Bagan.';
+
+      document.getElementById('mapTitle').textContent =
+
+        isMyanmar ? 'ဘုရားမြေပုံ' : 'Temple Map';
+
+      document.getElementById('templeTitle').textContent =
+
+        isMyanmar ? 'ထင်ရှားသော ဘုရားများ' : 'Famous Temples';
+
+      showTemples();
+
+    }
+
+    showTemples();
+
+  </script>
+
+</body>
+
+</html>
